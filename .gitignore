@@ -1,0 +1,32 @@
+# Secretos y credenciales locales
+.env
+.env.*
+!.env.example
+.spotify_token.json
+*.token.json
+
+# Entornos virtuales y cachés de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Binarios, plugins descargados y logs de Lavalink
+lavalink/*.jar
+lavalink/plugins/
+lavalink/logs/
+lavalink/application.yml
+*.log
+*.gz
+*.tmp
+
+# Editor y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

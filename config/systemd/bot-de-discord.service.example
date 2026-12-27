@@ -1,0 +1,20 @@
+# Plantilla opcional para ejecutar el bot como servicio de usuario en Linux (systemd).
+# 1. Copia este archivo a ~/.config/systemd/user/bot-de-discord.service
+# 2. Ajusta WorkingDirectory y ExecStart a tu ruta real.
+# 3. Ejecuta: systemctl --user daemon-reload && systemctl --user enable --now bot-de-discord.service
+
+[Unit]
+Description=Bot de Música de Discord (Lavalink + SoundCloud + Spotify + Ollama)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Projects/bot-de-discord
+ExecStart=%h/Projects/bot-de-discord/.venv/bin/python -m src.bot
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

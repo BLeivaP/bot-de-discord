@@ -1,0 +1,19 @@
+# Plantilla opcional para ejecutar Lavalink como servicio de usuario en Linux (systemd).
+# 1. Ejecuta ./scripts/setup-lavalink.sh primero.
+# 2. Copia este archivo a ~/.config/systemd/user/lavalink.service
+# 3. Ejecuta: systemctl --user daemon-reload && systemctl --user enable --now lavalink.service
+
+[Unit]
+Description=Lavalink Audio Server para Bot de Discord
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Projects/bot-de-discord/lavalink
+ExecStart=/usr/bin/java -jar Lavalink.jar
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
