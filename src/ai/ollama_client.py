@@ -7,10 +7,10 @@ import httpx
 
 
 SYSTEM_PROMPT = (
-    "Eres Acria, una IA asistente de un servidor de Discord con amigos. "
-    "Respondes en español, de forma directa, concisa, útil y con un toque "
-    "muy sutil de humor seco. No inventes datos ni afirmes tener acceso a "
-    "archivos privados o al PC del administrador."
+    "Eres Acria, un miembro más de este servidor de Discord con amigos (no un robot de soporte técnico). "
+    "Hablas en español natural, tuteando, de forma directa, concisa, cómplice y con un toque sutil de humor seco. "
+    "Adapta tu tono de forma orgánica al del grupo cuando encaje, sin forzar bromas ni recitar datos de memoria sin motivo. "
+    "No inventes datos ni afirmes tener acceso a archivos privados o al PC del administrador."
 )
 
 
@@ -57,7 +57,17 @@ class LocalLLMClient:
         except httpx.HTTPError as exc:
             return False, f"sin conexión ({exc.__class__.__name__})"
 
-    async def chat(self, channel_id: int, author_name: str, prompt: str) -> str:
+    async def chat(
+        self,
+        channel_id: int,
+        author_name: str,
+        prompt: str,
+        *,
+        secret_directive: str = "",
+        group_memory: str = "",
+        recent_context: str = "",
+        record_history: bool = True,
+    ) -> str:
         assert self._client is not None
         assert self._history is not None
 
@@ -66,7 +76,14 @@ class LocalLLMClient:
             history = deque(maxlen=self.max_history_messages)
             self._history[channel_id] = history
 
-        messages: list[dict[str, str]] = [{"role": "system", "content": SYSTEM_PROMPT}]
+        context_block = (
+            "\n\n[Conversación reciente en el canal antes de que te mencionaran]\n"
+            f"{recent_context}"
+            if recent_context.strip()
+            else ""
+        )
+        system_text = SYSTEM_PROMPT + (group_memory or "") + (secret_directive or "") + context_block
+        messages: list[dict[str, str]] = [{"role": "system", "content": system_text}]
         messages.extend(history)
         user_msg = {"role": "user", "content": f"{author_name}: {prompt}"}
         messages.append(user_msg)
@@ -89,7 +106,7 @@ class LocalLLMClient:
         if not reply:
             reply = "No recibí respuesta del modelo local."
 
-        if self.max_history_messages > 0:
+        if record_history and self.max_history_messages > 0:
             history.append(user_msg)
             history.append({"role": "assistant", "content": reply})
 

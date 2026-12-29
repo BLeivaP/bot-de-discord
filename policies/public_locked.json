@@ -1,0 +1,25 @@
+{
+  "enableTerminalSandbox": true,
+  "permissions": {
+    "deny": [
+      "read_file(/home)",
+      "read_file(/etc)",
+      "read_file(/root)",
+      "read_file(/var)",
+      "read_file(/tmp)",
+      "read_file(/proc)",
+      "read_file(/sys)",
+      "read_file(/usr)",
+      "read_file(/opt)",
+      "read_file(/srv)",
+      "read_file(/mnt)",
+      "read_file(/media)",
+      "read_file(/boot)",
+      "read_file(/run)",
+      "read_file(.)",
+      "write_file(/)",
+      "write_file(.)",
+      "command(regex:.*)"
+    ]
+  }
+}

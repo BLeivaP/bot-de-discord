@@ -15,7 +15,13 @@ from src.config import Settings
 
 SPOTIFY_AUTH_URL = "https://accounts.spotify.com/authorize"
 SPOTIFY_TOKEN_URL = "https://accounts.spotify.com/api/token"
-SCOPES = "user-library-read playlist-read-private playlist-read-collaborative"
+SCOPES = (
+    "user-library-read "
+    "playlist-read-private "
+    "playlist-read-collaborative "
+    "playlist-modify-public "
+    "playlist-modify-private"
+)
 
 
 def main() -> None:
@@ -106,6 +112,7 @@ def main() -> None:
         "access_token": data["access_token"],
         "expires_at": time.time() + int(data.get("expires_in", 3600)),
         "refresh_token": data["refresh_token"],
+        "scope": data.get("scope", SCOPES),
     }
     token_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     try:

@@ -1,0 +1,15 @@
+{
+  "enableTerminalSandbox": true,
+  "permissions": {
+    "deny": [
+      "write_file(/)",
+      "write_file(.)",
+      "read_file(.env)",
+      "read_file(.spotify_token.json)",
+      "read_file(.control_token)",
+      "read_file(~/.ssh)",
+      "read_file(~/.gnupg)",
+      "command(regex:^(rm|mv|cp|dd|mkfs|shutdown|reboot|systemctl|kill|pkill|sudo|chmod|chown|git push|git commit|git reset|tee|truncate).*)"
+    ]
+  }
+}

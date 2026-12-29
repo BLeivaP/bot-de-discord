@@ -1,9 +1,17 @@
-# Secretos y credenciales locales
+# Secretos, tokens y estado local del bot
 .env
 .env.*
 !.env.example
 .spotify_token.json
+.spotify_mirror.json
+.control_token
+.directives.json
+.owner_dm_session.json
 *.token.json
+
+# Memoria aprendida e imágenes generadas en ejecución
+memory/
+generated/
 
 # Entornos virtuales y cachés de Python
 .venv/
